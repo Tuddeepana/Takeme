@@ -1,0 +1,21 @@
+{
+  "name": "TakeMeLK | Taxi & Tours in Sri Lanka",
+  "short_name": "TakeMeLK",
+  "description": "Book safe, affordable, and reliable taxi services and tours across Sri Lanka, including airport transfers and day tours from Tissamaharama. Your trusted partner for seamless travel in Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#93F0BD",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["travel", "transportation", "tourism", "sri lanka", "taxi service", "airport transfers", "tours"],
+  "scope": "/",
+  "lang": "en"
+}
