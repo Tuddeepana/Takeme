@@ -1,4 +1,4 @@
-@import "@fontsource/inter";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import "@fontsource/kalam";
 @tailwind base;
 @tailwind components;
@@ -17,54 +17,4 @@ body {
     color: var(--foreground);
     background: var(--background);
     font-family: 'Inter', Arial, Helvetica, sans-serif;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-fade-in {
-    animation: fadeIn 0.5s ease-out forwards;
-    opacity: 0;
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.form-animate-in {
-    animation: slideDown 0.3s ease forwards;
-}
-
-.form-animate-out {
-    animation: slideUp 0.3s ease forwards;
-}
-
-.form-container {
-    transition: all 0.5s ease-in-out;
 }

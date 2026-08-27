@@ -6,6 +6,6 @@ export default function robots() {
         allow: '/',
       },
     ],
-    sitemap: 'https://www.takemelk.com/sitemap.xml',
+    sitemap: 'https://www.taxitissamaharama.com/sitemap.xml',
   };
 }

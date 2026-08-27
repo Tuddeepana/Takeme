@@ -10,8 +10,8 @@ interface SeoProps {
 const Seo: React.FC<SeoProps> = ({
   title,
   description,
-  url = 'https://www.takemelk.com',
-  image = 'https://www.takemelk.com/images/og-image.jpg',
+  url = 'https://www.taxitissamaharama.com',
+  image = 'https://www.taxitissamaharama.com/images/hero_bg.jpeg',
 }) => (
   <Head>
     <title>{title}</title>

@@ -1,84 +1,87 @@
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import ConsoleProtection from "@/components/ConsoleProtection";
-import Script from "next/script";
+
+const siteUrl = "https://www.taxitissamaharama.com";
 
 export const metadata: Metadata = {
-    manifest: '/manifest.json',
-    title: "Taxi Tissamaharama | TakeMeLK",
-    description: "Looking for a taxi in Tissamaharama or anywhere in Sri Lanka? TakemeLK offers safe, affordable, and reliable taxi services tailored for tourists. Whether it’s airport transfers, day tours, or hotel pickups, ride with confidence. Book your journey with TakemeLK today!",
-    keywords: [
-        "Taxi Tissamaharama", "Taxi Sri Lanka", "Tissamaharama Taxi Service",
-        "Airport Transfers Sri Lanka", "Affordable Taxi Service",
-        "Best Taxi in Sri Lanka", "Taxi Booking Sri Lanka", "Tuk Tuk Hire Sri Lanka", "Taxi Service in Sri Lanka", "Taxis for Tuorists", "Taxi Sri Lanka",
-        "TakeMeLK", "Taxi Tissamaharama", "Taxi Service", "Sri Lanka Taxi", "Tissamaharama Taxi",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Taxi Tissamaharama | Yala Tours and Sri Lanka Transfers",
+    template: "%s | Taxi Tissamaharama",
+  },
+  description:
+    "Book reliable taxi services, Yala National Park transfers, airport transfers, and Sri Lanka tours from Tissamaharama.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Taxi Tissamaharama",
+    title: "Taxi Tissamaharama | Yala Tours and Sri Lanka Transfers",
+    description:
+      "Reliable taxi services, Yala National Park transfers, airport transfers, and Sri Lanka tours from Tissamaharama.",
+    images: [
+      {
+        url: "/images/hero_bg.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Taxi and tour services in Tissamaharama, Sri Lanka",
+      },
     ],
-    openGraph: {
-        title: "Taxi Tissamaharama | TakeMeLK",
-        description: "For all your Taxi and Tour needs in Sri Lanka.",
-        url: "https://www.takemelk.com",
-        siteName: "Takemelk",
-        images: [
-            {
-                url: "https://www.takemelk.com/favicon.ico",
-                width: 256,
-                height: 256,
-                alt: "Taxi service in Sri Lanka",
-            },
-        ],
-        type: "website",
-    },
-    robots: "index, follow",
-    twitter: {
-        card: "summary_large_image",
-        site: "@takemelk",
-        title: "Taxi Tissamaharama - Book a Ride",
-        description: "Affordable taxi services across Sri Lanka.",
-        images: ["https://www.takemelk.com/favicon.ico"],
-    },
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Taxi Tissamaharama | Yala Tours and Sri Lanka Transfers",
+    description:
+      "Reliable taxi services, Yala National Park transfers, airport transfers, and Sri Lanka tours from Tissamaharama.",
+    images: ["/images/hero_bg.jpeg"],
+  },
+};
+
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  name: "TakeMeLK Taxi Tissamaharama",
+  url: siteUrl,
+  image: `${siteUrl}/images/hero_bg.jpeg`,
+  telephone: "+94 77 765 6843",
+  email: "suranga.sudusinghe84@gmail.com",
+  description: metadata.description,
+  priceRange: "$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1225, Vijithapura, 2 Govipola Mawatha",
+    addressLocality: "Tissamaharama",
+    addressCountry: "LK",
+  },
+  areaServed: [
+    { "@type": "City", name: "Tissamaharama" },
+    { "@type": "Place", name: "Yala National Park" },
+    { "@type": "Country", name: "Sri Lanka" },
+  ],
 };
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
-    children: React.ReactNode;
+  children,
+}: Readonly<{
+  children: React.ReactNode;
 }>) {
-    return (
-        <html lang="en">
-        <head>
-            {/* Adding SEO Keywords */}
-            <meta name="keywords"
-                  content="Taxi Tissamaharama, Taxi Sri Lanka, Tissamaharama Taxi Service, Airport Transfers Sri Lanka, Affordable Taxi Service, Best Taxi in Sri Lanka, Taxi Booking Sri Lanka, Tuk Tuk Hire Sri Lanka, Taxi Service in Sri Lanka, Taxis for Tuorists, Taxi Sri Lanka, TakeMeLK, Taxi Tissamaharama, Taxi Service, Sri Lanka Taxi, Tissamaharama Taxi"/>
-
-            {/* Adding robots.txt and sitemap */}
-            <link rel="manifest" href="/manifest.json"/>
-            <link rel="canonical" href="https://www.takemelk.com/"/>
-            <meta name="robots" content="index, follow"/>
-
-            {/* Google Analytics Script - Using next/script */}
-            <Script
-                src="https://www.googletagmanager.com/gtag/js?id=G-XH2Z4T2V0V"
-                strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-                {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', 'G-XH2Z4T2V0V');
-                `}
-            </Script>
-        </head>
-        <body className="antialiased min-h-screen flex flex-col justify-between overflow-x-hidden">
-            <ConsoleProtection/>
-            <NavBar/>
-                {children}
-            <Footer/>
-        </body>
-        </html>
-    );
+  return (
+    <html lang="en">
+      <body
+        className={`antialiased min-h-screen flex flex-col justify-between overflow-x-hidden`}
+      >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+      />
+      <NavBar />
+        {children}
+      <Footer />
+      </body>
+    </html>
+  );
 }
-
-
